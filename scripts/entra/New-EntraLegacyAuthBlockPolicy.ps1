@@ -1,15 +1,17 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [guid]$ExpectedTenantId,
+
+    [Parameter(Mandatory)]
+    [guid]$PilotGroupId,
+
+    [Parameter(Mandatory)]
+    [guid]$EmergencyGroupId
+)
 
 $ErrorActionPreference = "Stop"
-
-# Expected P2 lab tenant
-$expectedTenantId = "f59a5040-f7d9-4fc7-b7d5-d43ac5e5951b"
-
-# Pilot and emergency access groups
-$pilotGroupId = "5be58cf8-0c26-441e-8fd8-76ae9bd49583"
-$emergencyGroupId = "b08def36-2e3b-4b3a-bda9-c6ec26b3d527"
 
 $displayName = "CA-Block-Legacy-Authentication-Pilot"
 
@@ -20,8 +22,8 @@ if (-not $context) {
     throw "No Microsoft Graph session found. Connect to Microsoft Graph first."
 }
 
-if ($context.TenantId -ne $expectedTenantId) {
-    throw "Wrong tenant. Expected $expectedTenantId but connected to $($context.TenantId)."
+if ($context.TenantId -ne $ExpectedTenantId.ToString()) {
+    throw "Connected tenant does not match the supplied expected tenant ID."
 }
 
 if ($context.Scopes -notcontains "Policy.ReadWrite.ConditionalAccess") {
@@ -42,8 +44,8 @@ $body = @{
     state = "enabledForReportingButNotEnforced"
     conditions = @{
         users = @{
-            includeGroups = @($pilotGroupId)
-            excludeGroups = @($emergencyGroupId)
+            includeGroups = @($PilotGroupId.ToString())
+            excludeGroups = @($EmergencyGroupId.ToString())
         }
         applications = @{
             includeApplications = @("All")

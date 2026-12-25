@@ -1,15 +1,17 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [guid]$ExpectedTenantId
+)
 
 $ErrorActionPreference = "Stop"
 
 # Confirm the correct tenant
-$expectedTenantId = "f59a5040-f7d9-4fc7-b7d5-d43ac5e5951b"
 $context = Get-MgContext
 
-if ($context.TenantId -ne $expectedTenantId) {
-    throw "Incorrect tenant. Connect to the P2 lab tenant before continuing."
+if ($context.TenantId -ne $ExpectedTenantId.ToString()) {
+    throw "Connected tenant does not match the supplied expected tenant ID."
 }
 
 # Confirm required permission

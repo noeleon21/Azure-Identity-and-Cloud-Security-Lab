@@ -1,15 +1,20 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [string]$Domain,
+
+    [Parameter(Mandatory)]
+    [guid]$ExpectedTenantId
+)
 
 $ErrorActionPreference = "Stop"
 
 # Verify the connected tenant
-$expectedTenantId = "f59a5040-f7d9-4fc7-b7d5-d43ac5e5951b"
 $context = Get-MgContext
 
-if ($context.TenantId -ne $expectedTenantId) {
-    throw "Incorrect tenant. Connect to the P2 lab tenant."
+if ($context.TenantId -ne $ExpectedTenantId.ToString()) {
+    throw "Connected tenant does not match the supplied expected tenant ID."
 }
 
 # Check required permissions
@@ -40,11 +45,11 @@ if (-not $group.SecurityEnabled) {
 
 # Define pilot users
 $testUsers = @(
-    "john.smith@noel558.onmicrosoft.com",
-    "emily.wilson@noel558.onmicrosoft.com",
-    "sarah.jones@noel558.onmicrosoft.com",
-    "david.brown@noel558.onmicrosoft.com",
-    "michael.lee@noel558.onmicrosoft.com"
+    "john.smith@$Domain",
+    "emily.wilson@$Domain",
+    "sarah.jones@$Domain",
+    "david.brown@$Domain",
+    "michael.lee@$Domain"
 )
 
 Write-Host "`nMFA Pilot Group: $groupName" -ForegroundColor Cyan

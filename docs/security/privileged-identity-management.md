@@ -2,7 +2,7 @@
 
 **Objective:** Validate that Microsoft Entra Privileged Identity Management records privileged role activation and automatically removes active permissions when the configured activation duration expires.
 
-**Test account:** John Smith (`john.smith@noel558.onmicrosoft.com`)
+**Test account:** A non-production lab identity (personal identifiers omitted)
 
 **Role:** Security Reader
 
@@ -29,7 +29,7 @@ The following events were identified:
 The expiry event was further inspected.
 
 **Verified audit details:**
-- Target user: John Smith
+- Target user: A non-production lab identity (personal identifier omitted)
 - Target role: Security Reader Role
 - Audit category: RoleManagement
 - Audit type: `RemoveActivatedRole`
@@ -43,13 +43,10 @@ The event was recorded one hour after activation.
 
 The audit history confirms that the Security Reader activation expired successfully and that Entra recorded the removal of the temporary role assignment.
 
-A separate post-expiry Graph query returned no active Security Reader assignment, while John's 30-day eligibility remained present.
+A separate post-expiry Graph query returned no active Security Reader assignment, while the test identity's 30-day eligibility remained present.
 
 **Security significance:**
 
 PIM implements Just-in-Time privileged access by limiting the duration of active role assignments. This reduces standing privilege and provides an audit trail for privileged access operations.
 
-**Evidence:**
-- `pim-security-reader-activation-success.png`
-- `pim-security-reader-active-assignment.png`
-- `pim-security-reader-expiry-audit.png`
+**Evidence:** [Redacted PIM expiry audit screenshot](../evidence/pim/pim-expiry-audit.png)

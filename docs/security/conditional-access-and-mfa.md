@@ -6,7 +6,7 @@ Evaluate Microsoft Entra ID authentication security and understand how MFA and C
 
 ## 2. Tenant Licensing Assessment
 
-The tenant currently has no paid licence SKUs available.
+The recorded licensing assessment found no paid licence SKUs available at that time. Verify current licensing in the target tenant before reproducing the policy tests.
 
 | Feature | Availability |
 |---|---|
@@ -41,7 +41,7 @@ Security Defaults provide baseline identity protections, including MFA registrat
 - Evaluate Conditional Access policies before implementation.
 - Avoid policies that could lock out emergency administrator accounts.
 
-## 6. Current Status
+## 6. Assessment Status
 
 - [x] Tenant licence availability checked.
 - [x] Security Defaults status checked.
@@ -55,28 +55,14 @@ Security Defaults provide baseline identity protections, including MFA registrat
 Assessed the tenant's existing identity security configuration and identified the licensing requirements for more advanced Conditional Access controls.
 
 
-### Emergency Access Account Review
+### Emergency Access Design Review
 
-**Account:** `emergency.admin@noel558.onmicrosoft.com`
+The lab review highlighted the importance of keeping emergency access outside ordinary pilot scope and avoiding a shared recovery-device dependency. A separately stored hardware security key is one option to evaluate for independent recovery.
 
-**Verification results:**
-- Account enabled: Yes
-- Directory role: Global Administrator
-- Member of MFA pilot group: No
-- Password authentication: Registered
-- Microsoft Authenticator: Registered (Pixel 8)
-- FIDO2 passkey: Not registered
-
-**Security observations:**
-- Emergency and normal administrator accounts currently rely on Microsoft Authenticator on the same mobile device.
-- This creates a shared-device dependency.
-- A separate physical FIDO2 security key is recommended for stronger emergency access independence.
-- Existing authentication methods must remain intact until alternative recovery methods are tested.
-
-**Current decision:** Retain the emergency account configuration. Do not enforce Conditional Access or disable Security Defaults until emergency access safeguards have been reviewed.
+Do not remove existing recovery methods, disable baseline protections, or include emergency identities in a policy pilot until alternate access paths have been tested.
 
 
-## Conditional Access Baseline Review — 22 December 2026
+## Conditional Access Baseline Review
 
 ### Current configuration
 
@@ -107,8 +93,6 @@ Assessed the tenant's existing identity security configuration and identified th
 
 **Policy:** `CA-Block-Legacy-Authentication-Pilot`
 
-**Policy ID:** `21e85314-5fd7-4b62-9e91-b047b8e58148`
-
 ### Configuration
 
 - State: Report-only
@@ -134,13 +118,11 @@ Security Defaults remains enabled.
 
 ### Legacy Authentication Policy — Sign-in Evaluation
 
-**Evaluation date:** 22 December 2026
-
 #### Validation performed
 
 - Retrieved recent sign-in records using Microsoft Graph.
 - Reviewed individual Conditional Access policy evaluation results.
-- Confirmed the MFA pilot policy appeared in John's sign-in evaluations.
+- Confirmed the MFA pilot policy appeared in a test identity's sign-in evaluations.
 - Searched retrieved records for `CA-Block-Legacy-Authentication-Pilot`.
 
 #### Results

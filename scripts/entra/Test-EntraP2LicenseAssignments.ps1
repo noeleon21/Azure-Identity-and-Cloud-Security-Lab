@@ -1,6 +1,9 @@
 
 [CmdletBinding()]
-param()
+param(
+    [Parameter(Mandatory)]
+    [string[]]$UserPrincipalNames
+)
 
 $ErrorActionPreference = "Stop"
 
@@ -20,19 +23,10 @@ $p2Sku |
     Format-Table -AutoSize |
     Out-Host
 
-# Test accounts
-$testUsers = @(
-    "john.smith@noel558.onmicrosoft.com",
-    "emily.wilson@noel558.onmicrosoft.com",
-    "sarah.jones@noel558.onmicrosoft.com",
-    "david.brown@noel558.onmicrosoft.com",
-    "michael.lee@noel558.onmicrosoft.com"
-)
-
 Write-Host "`nTest User Licence Assignments" -ForegroundColor Cyan
 
 # Collect individual validation results
-$results = foreach ($upn in $testUsers) {
+$results = foreach ($upn in $UserPrincipalNames) {
     try {
         $licenses = Get-MgUserLicenseDetail -UserId $upn -All -ErrorAction Stop
 
@@ -68,7 +62,7 @@ $results |
 $failed = @($results | Where-Object { $_.Status -ne "PASS" })
 
 if ($failed.Count -eq 0) {
-    Write-Host "`nSUCCESS: All five users have P2 licences." -ForegroundColor Green
+    Write-Host "`nSUCCESS: All supplied users have P2 licences." -ForegroundColor Green
 }
 else {
     Write-Warning "$($failed.Count) account(s) require investigation."

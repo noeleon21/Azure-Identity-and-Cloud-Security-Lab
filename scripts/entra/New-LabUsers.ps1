@@ -1,10 +1,11 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [string]$Domain
+)
 
 $ErrorActionPreference = "Stop"
-
-$domain = "noel558.onmicrosoft.com"
 
 $users = @(
     @{
@@ -71,7 +72,7 @@ foreach ($user in $users) {
     $first = $user.GivenName.ToLower()
     $last = $user.Surname.ToLower()
 
-    $upn = "$first.$last@$domain"
+    $upn = "$first.$last@$Domain"
     $displayName = "$($user.GivenName) $($user.Surname)"
 
     Write-Host "`nChecking user: $displayName" -ForegroundColor Cyan

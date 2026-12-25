@@ -1,3 +1,9 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [string]$UserPrincipalName
+)
+
 $securePassword = Read-Host "Enter a strong temporary password" -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
 
@@ -6,7 +12,7 @@ try {
 
     New-MgUser `
         -DisplayName "Emergency Access Admin" `
-        -UserPrincipalName "emergency.admin@noel558.onmicrosoft.com" `
+        -UserPrincipalName $UserPrincipalName `
         -MailNickname "emergencyadmin" `
         -AccountEnabled:$true `
         -PasswordProfile @{

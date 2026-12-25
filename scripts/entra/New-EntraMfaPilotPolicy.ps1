@@ -1,18 +1,22 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [guid]$ExpectedTenantId,
+
+    [Parameter(Mandatory)]
+    [guid]$PilotGroupId
+)
 
 $ErrorActionPreference = "Stop"
 
-$expectedTenantId = "f59a5040-f7d9-4fc7-b7d5-d43ac5e5951b"
-$pilotGroupId = "5be58cf8-0c26-441e-8fd8-76ae9bd49583"
 $policyName = "CA-MFA-Pilot-Require-MFA"
 
 # Verify tenant
 $context = Get-MgContext
 
-if ($context.TenantId -ne $expectedTenantId) {
-    throw "Incorrect tenant. Connect to the P2 lab tenant."
+if ($context.TenantId -ne $ExpectedTenantId.ToString()) {
+    throw "Connected tenant does not match the supplied expected tenant ID."
 }
 
 if ("Policy.ReadWrite.ConditionalAccess" -notin $context.Scopes) {
@@ -34,7 +38,7 @@ $body = @{
 
     conditions = @{
         users = @{
-            includeGroups = @($pilotGroupId)
+            includeGroups = @($PilotGroupId.ToString())
         }
 
         applications = @{

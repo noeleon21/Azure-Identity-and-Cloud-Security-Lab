@@ -8,13 +8,13 @@ The objective is to implement role-based access management, enforce least privil
 
 ## 2. User and Group Mapping
 
-| User | Department | Security Group |
+| Lab identity | Department | Security Group |
 |---|---|---|
-| John Smith | IT | SG-IT-Admins |
-| Emily Wilson | Cloud Engineering | SG-Cloud-Engineers |
-| Sarah Jones | HR | SG-HR |
-| David Brown | Finance | SG-Finance |
-| Michael Lee | Operations | SG-Operations |
+| Test identity 1 | IT | SG-IT-Admins |
+| Test identity 2 | Cloud Engineering | SG-Cloud-Engineers |
+| Test identity 3 | HR | SG-HR |
+| Test identity 4 | Finance | SG-Finance |
+| Test identity 5 | Operations | SG-Operations |
 
 ## 3. Security Group Purpose
 
@@ -47,7 +47,7 @@ The lab follows these principles:
 | Test user accounts | Implemented |
 | Group membership assignments | Implemented |
 | Duplicate detection in automation | Tested |
-| Azure RBAC assignments | Not yet implemented |
+| Azure RBAC assignments | Implemented for Reader on a lab resource group; see the [RBAC report](role-based-access-control.md) |
 | Entra directory role assignments | Not yet implemented |
 | Conditional Access | Not yet implemented |
 | MFA enforcement | Not yet implemented |

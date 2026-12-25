@@ -1,4 +1,9 @@
 
+param(
+    [Parameter(Mandatory)]
+    [string]$Domain
+)
+
 $ErrorActionPreference = "Stop"
 
 $identityMap = @(
@@ -9,12 +14,11 @@ $identityMap = @(
     @{ User = "michael.lee"; Group = "SG-Operations" }
 )
 
-$domain = "noelgens1gmail.onmicrosoft.com"
 $failed = 0
 
 foreach ($entry in $identityMap) {
 
-    $upn = "$($entry.User)@$domain"
+    $upn = "$($entry.User)@$Domain"
 
     $user = Get-MgUser -Filter "userPrincipalName eq '$upn'"
     $group = Get-MgGroup -Filter "displayName eq '$($entry.Group)'"

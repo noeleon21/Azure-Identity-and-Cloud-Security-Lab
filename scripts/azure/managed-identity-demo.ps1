@@ -1,11 +1,30 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [ValidatePattern('^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$')]
+    [string]$KeyVaultName,
+
+    [Parameter(Mandatory)]
+    [ValidatePattern('^[a-zA-Z0-9-]+$')]
+    [string]$SecretName,
+
+    [Parameter(Mandatory)]
+    [ValidatePattern('^[a-zA-Z0-9._()-]+$')]
+    [string]$ResourceGroupName,
+
+    [Parameter(Mandatory)]
+    [ValidatePattern('^[a-zA-Z0-9._()-]+$')]
+    [string]$VmName
+)
+
 $script = @'
 #!/bin/bash
 set -e
 
 echo "STEP 1: Starting managed identity test"
 
-VAULT_NAME="kv-mi-lab-h3gu5iqmlk6nu"
-SECRET_NAME="managed-identity-demo"
+VAULT_NAME="__KEY_VAULT_NAME__"
+SECRET_NAME="__SECRET_NAME__"
 
 TOKEN_RESPONSE=$(curl -fsS --noproxy "*" \
   -H "Metadata: true" \
@@ -23,22 +42,23 @@ SECRET_RESPONSE=$(curl -fsS \
 
 echo "STEP 4: Key Vault returned a response"
 
-SECRET_VALUE=$(echo "$SECRET_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['value'])")
-
-if [ "$SECRET_VALUE" = "ManagedIdentityLab-Test-Only" ]; then
+if echo "$SECRET_RESPONSE" | python3 -c "import sys,json; value=json.load(sys.stdin).get('value'); sys.exit(0 if isinstance(value,str) else 1)"; then
   echo "SUCCESS: Managed identity authenticated."
-  echo "SUCCESS: Key Vault secret retrieved and validated."
+  echo "SUCCESS: Key Vault secret retrieved without printing its value."
 else
-  echo "FAILURE: Secret validation failed."
+  echo "FAILURE: Key Vault response did not contain a secret value."
   exit 1
 fi
 
-unset ACCESS_TOKEN TOKEN_RESPONSE SECRET_RESPONSE SECRET_VALUE
+unset ACCESS_TOKEN TOKEN_RESPONSE SECRET_RESPONSE
 '@
 
+$script = $script.Replace("__KEY_VAULT_NAME__", $KeyVaultName)
+$script = $script.Replace("__SECRET_NAME__", $SecretName)
+
 az vm run-command invoke `
-  --resource-group rg-managed-identity-lab-australiaeast `
-  --name vm-managed-identity-lab `
+  --resource-group $ResourceGroupName `
+  --name $VmName `
   --command-id RunShellScript `
   --scripts $script `
   --output json

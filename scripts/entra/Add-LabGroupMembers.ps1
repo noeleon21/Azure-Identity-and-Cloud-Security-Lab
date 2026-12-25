@@ -1,10 +1,11 @@
 
 [CmdletBinding(SupportsShouldProcess = $true)]
-param()
+param(
+    [Parameter(Mandatory)]
+    [string]$Domain
+)
 
 $ErrorActionPreference = "Stop"
-
-$domain = "noel558.onmicrosoft.com"
 
 $assignments = @(
     @{
