@@ -1,0 +1,30 @@
+# Azure credentials and local configuration
+.azure/
+.env
+.env.*
+
+# Deployment outputs
+*.json
+
+# Exceptions for source-controlled Bicep parameters
+!bicep/parameters/*.bicepparam
+
+# PowerShell
+*.log
+
+# VS Code
+.vscode/
+
+.azure/
+.env
+.env.*
+*.log
+*.local.json
+*.local.bicepparam
+
+# Deployment outputs
+deployment-output.json
+
+# Temporary files
+*.tmp
+*.bak
